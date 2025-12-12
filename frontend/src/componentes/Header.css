@@ -1,0 +1,215 @@
+/* ============================
+   SIDEBAR GENERAL
+   ============================ */
+.sidebar {
+  width: 40px;                /* COLAPSADO */
+  height: 100vh;
+  background: #0d0d0d;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  border-right: 2px solid #1a1a1a;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: width 0.35s ease;
+}
+
+/* Sidebar expandido */
+.sidebar:hover {
+  width: 200px;
+}
+
+
+/* ============================
+   LOGO (CD → ColombiaDrive)
+   ============================ */
+.logo {
+  text-align: center;
+  margin-bottom: 45px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 26px;
+  transition: 0.3s ease;
+}
+
+/* CD */
+.logo .small-logo {
+  display: block;
+  font-size: 28px;
+}
+
+/* ColombiaDrive */
+.logo .full-logo {
+  display: none;
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Expandido: Mostrar nombre completo */
+.sidebar:hover .full-logo {
+  display: block;
+  opacity: 1;
+}
+
+/* Ocultar CD en expandido */
+.sidebar:hover .small-logo {
+  display: none;
+}
+
+
+/* ============================
+   MENÚ
+   ============================ */
+.menu {
+  list-style: none;
+  padding: 0;
+}
+
+/* Cada item del menú */
+.menu li {
+  padding: 14px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Iconos */
+.menu li .icon {
+  font-size: 22px;
+  min-width: 22px;
+  text-align: center;
+}
+
+/* Texto oculto (sidebar colapsado) */
+.menu li span {
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 16px;
+  transition: opacity 0.3s ease;
+}
+
+/* Texto visible al expandir */
+.sidebar:hover .menu li span {
+  opacity: 1;
+}
+
+/* Hover item menú */
+.menu li:hover {
+  background: #1f1f1f;
+  transform: translateX(6px);
+}
+
+
+/* ============================
+   BOTÓN CERRAR SESIÓN
+   ============================ */
+.logout {
+  margin-top: 170PX;     /* Lo lleva al fondo */
+  padding: 14px 12px;
+  background: #111;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: 0.25s ease;
+}
+
+.logout .icon {
+  font-size: 22px;
+  min-width: 22px;
+}
+
+/* Oculto texto en colapsado */
+.logout span {
+  opacity: 0;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+/* Visible texto en expandido */
+.sidebar:hover .logout span {
+  opacity: 1;
+}
+
+/* Hover del botón */
+.logout:hover {
+  background: #1f1f1f;
+  transform: translateX(6px);
+}
+/* El logo mantiene SIEMPRE el mismo espacio fijo */
+.logo {
+  height: 50px; /* ← AJUSTA ESTE VALOR SI QUIERES */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Posicionamos los textos uno encima del otro */
+.logo span {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* CD visible solo colapsado */
+.small-logo {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* ColombiaDrive oculto colapsado */
+.full-logo {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Al expandir cambiamos solo opacidad (NO cambia tamaño) */
+.sidebar:hover .small-logo {
+  opacity: 0;
+}
+
+.sidebar:hover .full-logo {
+  opacity: 1;
+}
+/* === Ajuste para que <Link> NO dañe tu diseño === */
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Quita el azul al dar click */
+.menu li a:active {
+  color: inherit;
+}
+
+/* Esto mantiene el hover original del li */
+.menu li:hover a {
+  color: inherit;
+}
+
+/* Ajuste para logout también */
+.logout a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
