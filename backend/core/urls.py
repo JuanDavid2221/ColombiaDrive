@@ -6,6 +6,7 @@ from core.views import (
     CarroViewSet,
     ViajeViewSet,
     CiudadViewSet,
+    UserViewSet,          # <-- Asegúrate de importar
     login_view,
     register_view,
     crear_varios_carros,
@@ -13,12 +14,19 @@ from core.views import (
     crear_varios_viajes
 )
 
+# -----------------------
+# Router
+# -----------------------
 router = DefaultRouter()
 router.register(r'products', ProductViewSet)
 router.register(r'carros', CarroViewSet)
 router.register(r'viajes', ViajeViewSet)
 router.register(r'ciudades', CiudadViewSet)
+router.register(r'users', UserViewSet)   # <-- Registro de usuarios
 
+# -----------------------
+# URL Patterns
+# -----------------------
 urlpatterns = [
 
     # -----------------------
@@ -37,5 +45,5 @@ urlpatterns = [
     # -----------------------
     # API NORMAL
     # -----------------------
-    path('', include(router.urls)),
+    path('api/', include(router.urls)),   # <-- Todas las rutas de los viewsets van aquí
 ]

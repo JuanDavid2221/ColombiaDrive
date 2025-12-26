@@ -97,3 +97,17 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data['password']
         )
         return user
+
+
+# -----------------------
+#   SERIALIZER USER (ROLE)
+# -----------------------
+class UserSerializer(serializers.ModelSerializer):
+    role = serializers.SerializerMethodField()  # 1 = admin, 0 = usuario normal
+
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'role']
+
+    def get_role(self, obj):
+        return 1 if obj.is_superuser else 0

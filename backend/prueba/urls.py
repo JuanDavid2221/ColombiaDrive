@@ -5,6 +5,7 @@ URL configuration for prueba project.
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+from django.http import HttpResponse
 
 # -----------------------
 # Views desde core
@@ -14,6 +15,7 @@ from core.views import (
     CarroViewSet,
     ViajeViewSet,
     CiudadViewSet,
+    UserViewSet,          # <-- Agregado para usuarios
     login_view,
     register_view,
     crear_varios_carros,
@@ -29,6 +31,13 @@ router.register(r'products', ProductViewSet)
 router.register(r'carros', CarroViewSet)
 router.register(r'viajes', ViajeViewSet)
 router.register(r'ciudades', CiudadViewSet)
+router.register(r'users', UserViewSet)  # <-- Registro de usuarios
+
+# -----------------------
+# Página de inicio
+# -----------------------
+def home(request):
+    return HttpResponse("¡Bienvenido! Has iniciado sesión correctamente.")
 
 # -----------------------
 # URL Patterns
@@ -62,4 +71,9 @@ urlpatterns = [
     # ✅ VIEWSETS
     # -----------------------
     path('api/', include(router.urls)),
+
+    # -----------------------
+    # ✅ HOME / PÁGINA RAÍZ
+    # -----------------------
+    path('', home, name='home'),
 ]

@@ -5,6 +5,7 @@ import Vehiculos from "../src/paginas/Vehiculos.jsx";
 import Ciudades from "../src/paginas/Ciudades.jsx";
 import Viajes from "../src/paginas/Viajes.jsx";
 import Register from "../src/paginas/Register.jsx";
+import Usuarios from "../src/paginas/Usuarios.jsx";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/ciudades" element={<Ciudades />} />
         <Route path="/viajes" element={<Viajes />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/usuarios" element={<Usuarios />} />
       </Routes>
     </BrowserRouter>
   );

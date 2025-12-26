@@ -81,6 +81,21 @@ class CiudadViewSet(viewsets.ModelViewSet):
 
 
 # -----------------------
+#   USUARIOS
+# -----------------------
+from rest_framework.serializers import ModelSerializer
+
+class UserSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email']
+
+class UserViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+
+
+# -----------------------
 #   BULK CARROS
 # -----------------------
 @api_view(['POST'])
